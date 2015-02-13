@@ -1,6 +1,4 @@
-## Example 2 - Enron E-mails
-
-###Running
+## Enron E-mails
 
 This sample can be run from the root directory with `./gradlew enronEmails`.  This will download the Enron email corpus and import them
 automatically in to mongodb.  You can manually download a copy of the data set 
@@ -9,9 +7,9 @@ including headers containing sender and recipient information. In this example w
 counting how many times each pair occurs.
 
 Abbreviated code snippets shown below - to see the full source for this example, please see 
-[here](http://github.com/mongodb/mongo-hadoop/examples/enron/src/) 
+[here](http://github.com/mongodb/mongo-hadoop/examples/enron/src/)
 
-####Map/Reduce with Java
+#### MapReduce with Java
 
 The mapper class will get the `headers` field from each document, parse out the sender from the `From` field and the recipients from 
 the `To` field, and construct a `MailPair` object containing each pair which will act as the key. Then we emit the value `1` for each key. 
@@ -57,7 +55,7 @@ The reduce class will take the collected values for each key, sum them together,
     }
 ```
 
-####Pig
+#### Pig
 
 To accomplish the same with pig, but with much less work:
 
