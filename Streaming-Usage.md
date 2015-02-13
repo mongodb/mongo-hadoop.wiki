@@ -1,7 +1,7 @@
 Streaming
 ----------
 
-You can use Hadoop streaming support with MongoDB in [Python](#Python), [Ruby](#Ruby), or [NodeJS](#NodeJS).
+You can use Hadoop streaming support with MongoDB in [Python](#python), [Ruby](#ruby), or [NodeJS](#nodejs).
 
 ### Requirements
 
