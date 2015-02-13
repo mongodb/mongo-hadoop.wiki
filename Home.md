@@ -9,6 +9,14 @@ Welcome to the Mongo Hadoop Connector wiki! This page provides an organized tabl
 - [General Configuration](wiki/Configuration-Reference)
 - [MapReduce with BSON and BSON Configuration Options](wiki/Using-BSON-with-MapReduce)
 
+### Examples
+
+These provide short code snippets using MapReduce and Pig that accomplish simple jobs using the connector.
+
+- Enron Emails
+- Treasury Yield Calculation
+- Sensor Logs
+
 ### Connector Development
 - [Running the Tests](wiki/Running-the-Tests)
 - Project Layout
