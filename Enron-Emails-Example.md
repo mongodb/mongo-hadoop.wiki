@@ -2,12 +2,13 @@
 
 This sample can be run from the root directory with `./gradlew enronEmails`.  This will download the Enron email corpus and import them
 automatically in to mongodb.  You can manually download a copy of the data set 
-[here](http://mongodb-enron-email.s3-website-us-east-1.amazonaws.com/). Each document in the data set contains a single e-mail, 
-including headers containing sender and recipient information. In this example we will build a list of the unique sender/recipient pairs, 
-counting how many times each pair occurs.
+[here](http://mongodb-enron-email.s3-website-us-east-1.amazonaws.com/). 
 
-Abbreviated code snippets shown below - to see the full source for this example, please see 
-[here](http://github.com/mongodb/mongo-hadoop/examples/enron/src/)
+Abbreviated code snippets shown below, but you may also check out the [full source](http://github.com/mongodb/mongo-hadoop/examples/enron/src/).
+
+### Goal
+
+Each document in the data set contains a single e-mail, including headers for sender and recipients. In this example we will build a list of the unique sender/recipient pairs, counting how many times each pair occurs.
 
 #### MapReduce with Java
 
