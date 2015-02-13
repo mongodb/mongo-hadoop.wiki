@@ -1,7 +1,7 @@
 Streaming
 ----------
 
-You can use Hadoop streaming support with MongoDB in [Python](#python), [Ruby](#ruby), or [NodeJS](#nodejs).
+You can use Hadoop streaming support with MongoDB in [Python](#python), [Ruby](#ruby), or [NodeJS](#nodejs). There are [source code examples](https://github.com/mongodb/mongo-hadoop/tree/master/streaming/examples) for each language.
 
 ### Requirements
 
@@ -113,11 +113,15 @@ Compute your reduce output and pass it back to Hadoop with `return`. Then call `
 
 ### Ruby
 
+Ruby support for MongoDB and Hadoop has two alternative ways of writing mapper and reducer functions. One version operates on documents, and the other works on key-value pairs. These are functions are called `map` and `kvmap`, `reduce` and `kvreduce` respectively.
+
 ##### Setup
 
 You can install MongoDB Hadoop support for Ruby with `gem install mongo-hadoop`.
 
 The current Ruby implementation of streaming requires that the user define and pass a block to serve as a map function to the `MongoHadoop.map` or `MongoHadoop.kvmap` methods.
+
+#### Mappers
 
 ##### map
 
@@ -136,7 +140,7 @@ The key-value mapper, `kvmap`, takes two arguments, a key and a value, and must 
       { :_id => doc['_id'], :value => doc['somefield'] }
     end
 
-##### Reducers
+#### Reducers
 
 Creating a reducer is similar. The user defines a block to serve as the reduce function.
 
