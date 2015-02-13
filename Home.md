@@ -4,6 +4,7 @@ Welcome to the Mongo Hadoop Connector wiki! This page provides an organized tabl
 - [Pig](wiki/Pig-Usage)
 - [Hive](wiki/Hive-Usage)
 - [Flume](wiki/Flume-Usage)
+- [Hadoop Streaming](wiki/Streaming-Usage)
 - MapReduce
 - Spark
 - [General Configuration](wiki/Configuration-Reference)
