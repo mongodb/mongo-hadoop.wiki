@@ -13,9 +13,9 @@ Welcome to the Mongo Hadoop Connector wiki! This page provides an organized tabl
 
 These provide short code snippets using MapReduce and Pig that accomplish simple jobs using the connector.
 
-- Enron Emails
-- Treasury Yield Calculation
-- Sensor Logs
+- [Enron Emails](wiki/Enron-Emails-Example)
+- [Treasury Yield Calculation](wiki/Treasury-Yield-Example)
+- [Sensor Logs](wiki/Sensor-Logs-Example)
 
 ### Connector Development
 - [Running the Tests](wiki/Running-the-Tests)
