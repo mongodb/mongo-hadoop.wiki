@@ -1,10 +1,10 @@
-## Example 3 - Sensor Logs
+## Sensor Logs
 
-### Problem
+This sample can be run from the root directory with `./gradlew sensorData`.  This will generate the data necessary for this example.
 
-This sample can be run from the root directory with `./gradlew enronEmails`.  This will generate the data necessary for this example.
-This example will deal with a basic example that does a "join" across two different collections, and will demonstrate using 
-`MongoUpdateWritable` which lets you do complex updates when writing output records (instead of simple inserts).
+### Goal
+
+This example will deal with a basic example that does a "join" across two different collections, and will demonstrate using [`MongoUpdateWritable`](https://github.com/mongodb/mongo-hadoop/blob/master/core/src/main/java/com/mongodb/hadoop/io/MongoUpdateWritable.java) which lets you do complex _updates_ when writing output records (instead of simple inserts).
 
 Assume we have a collection called `devices`, each document contains the description of a sensor which records a particular type of data, 
 for example:
@@ -44,7 +44,7 @@ We will solve this by doing two passes of Map/Reduce. The first will operate ove
 by building a list of all the devices belonging to each owner. Then we will do a second pass over the `logs` collection, computing the 
 totals by using `$inc` on the pre-seeded output collection.
 
-####Phase One
+#### Phase One
 
 The `Mapper` code in phase one just produces the pair `<owner,_id>` for each device. The `Reducer` then takes the list of all `_id`s for 
 each owner and creates a new document containing them. 
