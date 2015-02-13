@@ -1,14 +1,9 @@
-## Example 1 - Treasury Yield Calculation
+### Treasury Yield
 
-###Running
+This sample can be run as a MapReduce job from the root directory of this project with `./gradlew historicalYield`.  If you have just checked out the repository, you will need to run `./gradlew jar` first.
 
-This sample can be run from the root directory with `./gradlew historicalYield`.  If you have just checked out the repository, you will
-need to run `./gradlew jar` first.
-
-Source code is in `examples/treasury_yield`.  The data used in this example can be found in 
-`examples/treasury_yield/src/main/resources/yield_historical_in.json`.
-
-We end up with a test collection containing documents that look like this:
+Source code is in [`examples/treasury_yield`](https://github.com/mongodb/mongo-hadoop/tree/master/examples/treasury_yield).  The data used in this example can be found in 
+[`examples/treasury_yield/src/main/resources/yield_historical_in.json`](https://github.com/mongodb/mongo-hadoop/blob/master/examples/treasury_yield/src/main/resources/yield_historical_in.json). After this JSON data is loaded into MongoDB, we should have a test MongoDB collection with documents that look like this:
 
     { 
       "_id": ISODate("1990-01-25T19:00:00-0500"), 
@@ -17,9 +12,13 @@ We end up with a test collection containing documents that look like this:
       …
     }
 
-###Map/Reduce with Java
+### Goal
 
-The goal is to find the average of the bc10Year field, across each year that exists in the dataset. First we define a mapper, which is 
+The goal is to find the average of the `bc10Year` field across each year that exists in the data set (see above document for an example).
+
+### MapReduce with Java
+
+First we define a Mapper, which is 
 executed against each document in the collection. We extract the year from the `_id` field and use it as the output key, along with the 
 value we want to use for averaging, `bc10Year`.
 
@@ -34,7 +33,7 @@ public class TreasuryYieldMapper extends Mapper<Object, BSONObject, IntWritable,
 }
 ```
 
-Then we write a reducer, a function which takes the values collected for each key (the year)  and performs some aggregate computation 
+Then we write a Reducer, a function which takes the values collected for each key (the year) and performs some aggregate computation 
 of them to get a result.
 
 ```java
@@ -59,7 +58,7 @@ public class TreasuryYieldReducer
 }
 ```
 
-###Pig
+### Pig
 
 We can also easily accomplish the same task with just a few lines of Pig script. We also use some external UDFs provided by the 
 Amazon Piggybank jar: http://aws.amazon.com/code/Elastic-MapReduce/2730
@@ -89,4 +88,3 @@ Amazon Piggybank jar: http://aws.amazon.com/code/Elastic-MapReduce/2730
      INTO 'mongodb://localhost:27017/demo.asfkjabfa' 
      USING      
      com.mongodb.hadoop.pig.MongoInsertStorage('group:chararray,tenyear_avg:float', 'group');
-
