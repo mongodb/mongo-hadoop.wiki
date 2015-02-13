@@ -15,7 +15,7 @@ These provide short code snippets using MapReduce and Pig that accomplish simple
 
 - [Enron Emails](wiki/Enron-Emails-Example)
 - [Treasury Yield Calculation](wiki/Treasury-Yield-Example)
-- [Sensor Logs](wiki/Sensor-Logs-Example)
+- [Sensor Logs](wiki/Sensor-Logs-Example) [MapReduce only]
 
 ### Connector Development
 - [Running the Tests](wiki/Running-the-Tests)
