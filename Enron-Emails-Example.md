@@ -4,7 +4,7 @@ This sample can be run from the root directory with `./gradlew enronEmails`.  Th
 automatically in to mongodb.  You can manually download a copy of the data set 
 [here](http://mongodb-enron-email.s3-website-us-east-1.amazonaws.com/). 
 
-Abbreviated code snippets shown below, but you may also check out the [full source](http://github.com/mongodb/mongo-hadoop/examples/enron/src/).
+Abbreviated code snippets shown below, but you may also check out the [full source](https://github.com/mongodb/mongo-hadoop/tree/master/examples/enron).
 
 ### Goal
 
