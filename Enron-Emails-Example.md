@@ -72,3 +72,12 @@ To accomplish the same with pig, but with much less work:
     send_recip_grouped = GROUP send_recip_split_trimmed BY (from, to);
     send_recip_counted = FOREACH send_recip_grouped GENERATE group, COUNT($1) as count;
     STORE send_recip_counted INTO 'file:///tmp/enron_emailcounts.bson' using com.mongodb.hadoop.pig.BSONStorage;
+
+#### Elastic MapReduce (Amazon MapReduce)
+
+The MongoDB Hadoop Connector can also read data from S3 buckets. You can exercise this functionality through this example by doing the following:
+
+1. Download the [enron data set](http://mongodb-enron-email.s3-website-us-east-1.amazonaws.com/) and put `messages.bson` into an S3 bucket.
+2. Set the environment variables `AWS_SECRET_ACCESS_KEY` and `AWS_ACCESS_KEY_ID` per your AWS account.
+3. Run [`./examples/elastic-mapreduce/update_s3.sh`](https://github.com/mongodb/mongo-hadoop/blob/master/examples/elastic-mapreduce/update_s3.sh) from the root of this project. This will place [`emr-bootstrap.sh`](https://github.com/mongodb/mongo-hadoop/blob/master/examples/elastic-mapreduce/emr-bootstrap.sh) and the necessary JAR files into the S3 bucket and sets their permissions so that they're readable. **Note**: This script requires the `s3cp` utility, which you can install using `get install s3cp` or [clone from Github](https://github.com/aboisvert/s3cp). `emr-bootstrap.sh` will download dependencies like the MongoDB Java Driver and the MongoDB Hadoop Connector core jar as well as set the classpath.
+4. Run [`./examples/elastic-mapreduce/run_emr_job.sh`](https://github.com/mongodb/mongo-hadoop/blob/master/examples/elastic-mapreduce/run_emr_job.sh) to submit the job to Elastic MapReduce. **Note**: This requires [`elastic-mapreduce-ruby`](https://github.com/tc/elastic-mapreduce-ruby).
