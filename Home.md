@@ -1,13 +1,13 @@
 Welcome to the Mongo Hadoop Connector wiki! This page provides an organized table of contents into various topics on the connector.
 
 ### Using the Connector
+- [General Configuration](wiki/Configuration-Reference)
 - [Pig](wiki/Pig-Usage)
 - [Hive](wiki/Hive-Usage)
 - [Flume](wiki/Flume-Usage)
 - [Hadoop Streaming](wiki/Streaming-Usage)
 - MapReduce
 - Spark
-- [General Configuration](wiki/Configuration-Reference)
 - [MapReduce with BSON and BSON Configuration Options](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
