@@ -6,7 +6,7 @@ Welcome to the Mongo Hadoop Connector wiki! This page provides an organized tabl
 - [Hive](wiki/Hive-Usage)
 - [Flume](wiki/Flume-Usage)
 - [Hadoop Streaming](wiki/Streaming-Usage)
-- MapReduce
+- [MapReduce](wiki/MapReduce-Usage)
 - Spark
 - [MapReduce with BSON and BSON Configuration Options](wiki/Using-BSON-with-MapReduce)
 
