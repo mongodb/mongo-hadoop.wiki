@@ -17,4 +17,37 @@ This goes through the basics of setting up your Spark project to use MongoDB as 
 
 Here's a basic runthrough:
 
-TODO
+```java
+
+// Set configuration options for the MongoDB Hadoop Connector.
+Configuration mongodbConfig = new Configuration();
+mongodbConfig.set("mongo.job.input.format",
+                  "com.mongodb.hadoop.MongoInputFormat");
+mongodbConfig.set("mongo.input.uri",
+                  "mongodb://localhost:27017/db.collection")
+
+// Create an RDD backed by the MongoDB collection.
+JavaRDD<Object> documents = sc.newAPIHadoopRDD(
+    mongodbConfig,            // Configuration
+    MongoInputFormat.class,   // InputFormat: read from a live cluster.
+    Object.class,             // Key class
+    BSONObject.class          // Value class
+);
+
+// Create a separate Configuration for saving data back to MongoDB.
+Configuration outputConfig = new Configuration();
+outputConfig.set("mongo.output.format",
+                 "com.mongodb.hadoop.MongoOutputFormat");
+outputConfig.set("mongo.output.uri",
+                 "mongodb://localhost:27017/output.collection");
+
+// Save this RDD as a Hadoop "file".
+// The path argument is unused; all documents will go to 'mongo.output.uri'.
+documents.saveAsNewAPIHadoopFile(
+    "file:///this-is-completely-unused",
+    Object.class,
+    Object.class,
+    MongoOutputFormat.class,
+    outputConfig
+);
+```
