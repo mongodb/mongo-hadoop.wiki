@@ -9,4 +9,12 @@ These are the only two depencies for building a project using Spark and MongoDB.
 
 ### Basic Usage
 
+This goes through the basics of setting up your Spark project to use MongoDB as a source or a sink. Although the example code is in Java, the equivalent code in either Python or Scala should work as well. At a high level, here's what we're going to do:
+
+1. Create a new `Configuration` so we can set options on the MongoDB Hadoop Connector.
+2. Create a `newAPIHadoopRDD` using this `Configuration` and the `InputFormat` class we want to use, based on whether we want to read from a live cluster or a BSON snapshot.
+3. When we're ready to save data back into MongoDB or a BSON file, we'll call the `saveAsNewAPIHadoopFile` on the RDD with the `OutputFormat` class we want.
+
+Here's a basic runthrough:
+
 TODO
