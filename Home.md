@@ -10,7 +10,7 @@ Installation instructions and configuration options for specific parts of the Ha
 - [Flume](wiki/Flume-Usage)
 - [Hadoop Streaming](wiki/Streaming-Usage)
 - [MapReduce](wiki/MapReduce-Usage)
-- Spark
+- [Spark](wiki/Spark-Usage)
 - [MapReduce with BSON and BSON Configuration Options](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
