@@ -21,8 +21,11 @@ Here's a basic runthrough:
 
 // Set configuration options for the MongoDB Hadoop Connector.
 Configuration mongodbConfig = new Configuration();
+// MongoInputFormat allows us to read from a live MongoDB instance.
+// We could also use BSONFileInputFormat to read BSON snapshots.
 mongodbConfig.set("mongo.job.input.format",
                   "com.mongodb.hadoop.MongoInputFormat");
+// MongoDB connection string naming a collection to use.
 mongodbConfig.set("mongo.input.uri",
                   "mongodb://localhost:27017/db.collection")
 
@@ -49,5 +52,19 @@ documents.saveAsNewAPIHadoopFile(
     Object.class,
     MongoOutputFormat.class,
     outputConfig
+);
+
+// We can also save this back to a BSON file.
+Configuration bsonOutputConfig = new Configuration();
+bsonOutputConfig.set(
+    "mongo.job.output.format",
+    "com.mongodb.hadoop.BSONFileOutputFormat"
+);
+documents.saveAsNewAPIHadoopFile(
+    "hdfs://localhost:8020/user/spark/bson-demo",
+    Object.class,
+    BSONObject.class,
+    BSONFileOutputFormat.class,
+    bsonOutputConfig
 );
 ```
