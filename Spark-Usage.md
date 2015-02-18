@@ -49,7 +49,7 @@ outputConfig.set("mongo.output.uri",
 documents.saveAsNewAPIHadoopFile(
     "file:///this-is-completely-unused",
     Object.class,
-    Object.class,
+    BSONObject.class,
     MongoOutputFormat.class,
     outputConfig
 );
