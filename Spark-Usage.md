@@ -30,7 +30,7 @@ mongodbConfig.set("mongo.input.uri",
                   "mongodb://localhost:27017/db.collection")
 
 // Create an RDD backed by the MongoDB collection.
-JavaRDD<Object> documents = sc.newAPIHadoopRDD(
+JavaPairRDD<Object, BSONObject> documents = sc.newAPIHadoopRDD(
     mongodbConfig,            // Configuration
     MongoInputFormat.class,   // InputFormat: read from a live cluster.
     Object.class,             // Key class
