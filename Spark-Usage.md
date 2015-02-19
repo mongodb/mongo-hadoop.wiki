@@ -26,6 +26,8 @@ Configuration mongodbConfig = new Configuration();
 mongodbConfig.set("mongo.job.input.format",
                   "com.mongodb.hadoop.MongoInputFormat");
 // MongoDB connection string naming a collection to use.
+// If using BSON, use "mapred.input.dir" to configure the directory
+// where BSON files are located instead.
 mongodbConfig.set("mongo.input.uri",
                   "mongodb://localhost:27017/db.collection")
 
