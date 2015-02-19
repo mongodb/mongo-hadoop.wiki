@@ -4,7 +4,7 @@ This page describes options that can be set on the JVM with `-D` to configure th
 
     bin/hadoop jar MyJob.jar com.enterprise.JobMainClass -Dmongo.input.uri=mongodb://...
 
-Jump to [MapReduce options](#mapreduceoptions), [input/output options](#inputandoutputoptions), or [miscellaneous options](#miscellaneousoptions).
+Jump to [MapReduce options](#mapreduce-options), [input/output options](#input-and-output-options), or [miscellaneous options](#miscellaneous-options).
 
 
 ### MapReduce Options
