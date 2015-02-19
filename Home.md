@@ -1,4 +1,4 @@
-Welcome to the Mongo Hadoop Connector wiki! This page provides an organized table of contents into various topics on the connector.
+Welcome to the Mongo Hadoop Connector wiki! This page provides an organized table of contents into various topics on the connector. You may also be interested in checking out the [FAQ](wiki/FAQ).
 
 ### Using the Connector
 
@@ -27,3 +27,5 @@ Learn how to develop and test this project.
 
 - [Running the Tests](wiki/Running-the-Tests)
 - Project Layout
+
+### [FAQ](wiki/FAQ)
