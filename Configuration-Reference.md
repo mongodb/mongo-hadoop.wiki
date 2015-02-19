@@ -1,5 +1,16 @@
 ## Configuration
 
+This page describes options that can be set on the JVM with `-D` to configure the MongoDB Hadoop Connector. For example:
+
+    bin/hadoop jar MyJob.jar com.enterprise.JobMainClass -Dmongo.input.uri=mongodb://...
+
+Jump to [MapReduce options](#mapreduceoptions), [input/output options](#inputandoutputoptions), or [miscellaneous options](#miscellaneousoptions).
+
+
+### MapReduce Options
+
+Configure types and classes used in MapReduce jobs.
+
 #####`mongo.job.mapper`  
  sets the class to be used as the implementation for `Mapper`
 
@@ -12,13 +23,6 @@
 #####`mongo.job.partitioner`  
  sets the class to be used as the implementation for `Partitioner`
 
-#####`mongo.auth.uri` 
- specify an auxiliary [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
-
-#####`mongo.input.uri` 
-specify an input collection (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a 
-[mongo URI](http://docs.mongodb.org/manual/reference/connection-string/), and by specifying options you can control how and where the input is read from.
-
 #####`mongo.job.mapper.output.key` 
 sets the output class of the key produced by your `Mapper` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
 
@@ -30,6 +34,18 @@ sets the output class of the key produced by your `Reducer` function.
 
 #####`mongo.job.output.value` 
 sets the output class of the value produced by your `Reducer` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
+
+
+### Input and Output Options
+
+Configure the way the connector reads from and writes to MongoDB.
+
+#####`mongo.auth.uri` 
+ specify an auxiliary [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
+
+#####`mongo.input.uri` 
+specify an input collection (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a 
+[mongo URI](http://docs.mongodb.org/manual/reference/connection-string/), and by specifying options you can control how and where the input is read from.
 
 **Examples**:
 
@@ -54,6 +70,11 @@ Set notimeout on the cursor when reading each split. This can be necessary if re
 
 #####`mongo.input.lazy_bson`
 Defaults to false, which will decode the BSON docs into BasicBSONObjects for Mapper. True will decode docs into LazyBSONObjects.  
+
+
+### Split Options
+
+Configure how the connector creates splits.
 
 #####`mongo.input.split.use_range_queries`
 
@@ -107,7 +128,9 @@ Automatically save any split information calculated for input files, by writing 
 
 Build a `.splits` file on the fly when constructing an output .BSON file. Defaults to `false`.
 
+
+### Miscellaneous Options
+
 ##### `bson.pathfilter.class`
 
 Set the class name for a `[PathFilter](http://hadoop.apache.org/docs/current/api/org/apache/hadoop/fs/PathFilter.html)` to filter which files to process when scanning directories for bson input files. Defaults to `null` (no additional filtering). You can set this value to `com.mongodb.hadoop.BSONPathFilter` to restrict input to only files ending with the ".bson" extension.
-
