@@ -1,6 +1,6 @@
 Frequently Asked questions:
 
-- What types of shard keys are supported by the `ShardChunkMongoSplitter`?
+- [What types of shard keys are supported by the `ShardChunkMongoSplitter`?](#what-types-of-shard-keys-are-supported-by-the-shardchunkmongosplitter)
 
 ### What types of shard keys are supported by the `ShardChunkMongoSplitter`?
 
