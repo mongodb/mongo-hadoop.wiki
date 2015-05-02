@@ -44,7 +44,7 @@ Configure the way the connector reads from and writes to MongoDB.
  specify an auxiliary [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
 
 #####`mongo.input.uri` 
-specify an input collection (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a 
+specify one or more input collections (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a 
 [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/), and by specifying options you can control how and where the input is read from.
 
 **Examples**:
