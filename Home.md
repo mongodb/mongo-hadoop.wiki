@@ -26,6 +26,6 @@ Short code snippets using MapReduce and Pig that accomplish simple jobs using th
 Learn how to develop and test this project.
 
 - [Running the Tests](wiki/Running-the-Tests)
-- Project Layout
+- [Project Layout](wiki/Project-Layout)
 
 ### [FAQ](wiki/FAQ)
