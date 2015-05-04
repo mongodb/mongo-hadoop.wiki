@@ -63,6 +63,8 @@ public class TreasuryYieldReducer
 We can also easily accomplish the same task with just a few lines of Pig script. We also use some external UDFs provided by the 
 Amazon Piggybank jar: http://aws.amazon.com/code/Elastic-MapReduce/2730
 
+    -- Provides UnixToISO function
+    REGISTER /contrib/piggybank/java/piggybank.jar
     -- UDFs used for date parsing
     REGISTER /tmp/piggybank-0.3-amzn.jar
     -- MongoDB Java driver
