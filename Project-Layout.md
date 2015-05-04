@@ -15,3 +15,4 @@ There are also a few directories that don't contain any of the actual MongoDB Ha
 - **config** - The checkstyle and findbugs configuration XML files. *Please use these when developing the Hadoop Connector.*
 - **tools** - Contains the `bson_splitter` script (Python script for splitting large BSON files into smaller pieces). *This may go away soon.*
 - **clusterConfigs** - Contains some of the Hadoop configuration files that are used during the tests. Note that several other configuration files are contained in the `build/resources` directories under certain modules so that they'll be added to the CLASSPATH.
+- **gradle** - Gradle scripts used to run tests.
