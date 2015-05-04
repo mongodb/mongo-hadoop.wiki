@@ -2,9 +2,6 @@ This page describes how to run any of the tests included in this project.
 
 There are two separate sets of tests: the Pig integration tests, and everything else. The reason that the Pig integration tests are isolated from everything else is the lack of a convenient Java client for Pig.
 
-### Running the Pig Integration Tests
-TODO: instructions.
-
 ### Running Tests for Hive, MapReduce, Flume, Streaming, and Pig Unit Tests
 You can run this entire test suite with Gradle:
 
