@@ -35,10 +35,19 @@ sets the output class of the key produced by your `Reducer` function.
 #####`mongo.job.output.value`
 sets the output class of the value produced by your `Reducer` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
 
+#####`mongo.job.sort_comparator`
+the Comparator to use in the Job. Note that keys emitted by Mappers either need to be `WritableComparable`, or you need to specify a Comparator capable of comparing the key type emitted by Mappers.
+
 
 ### Input and Output Options
 
 Configure the way the connector reads from and writes to MongoDB.
+
+#####`mongo.job.input.format`
+the InputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoInputFormat` and `BSONFileInputFormat` for reading from live MongoDB clusters and BSON dumps, respectively.
+
+#####`mongo.job.output.format`
+the OutputForamt class to use. The MongoDB Hadoop Connector provides two: `MongoOutputFormat` and `BSONFileOutputFormat` for writing to live MongoDB clusters and BSON files, respectively.
 
 #####`mongo.auth.uri`
  specify an auxiliary [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
@@ -65,16 +74,41 @@ specify an output collection URI to write the output to. If using a sharded clus
     //this is equivalent to {_id : {$gt : ISODate("2007-06-21T20:00:00-0400")}} in the mongo shell
 
 
+#####`mongo.input.fields`
+a [projection document](http://docs.mongodb.org/manual/reference/method/db.collection.find/#projections) limiting the fields that appear in each document. This must be represented in JSON format, and use the [MongoDB extended JSON format](http://docs.mongodb.org/manual/reference/mongodb-extended-json/) to represent non-native JSON data types like ObjectIds, Dates, etc.
+
+#####`mongo.input.sort`
+the cursor [sort](http://docs.mongodb.org/manual/reference/method/cursor.sort/) on each split. This must be represented in JSON format, and use the [MongoDB extended JSON format](http://docs.mongodb.org/manual/reference/mongodb-extended-json/) to represent non-native JSON data types like ObjectIds, Dates, etc.
+
+#####`mongo.input.limit`
+the cursor [limit](http://docs.mongodb.org/manual/reference/method/cursor.limit/) on each split.
+
+#####`mongo.input.skip`
+the cursor [skip](http://docs.mongodb.org/manual/reference/method/cursor.skip/) on each split.
+
 #####`mongo.input.notimeout`
 Set notimeout on the cursor when reading each split. This can be necessary if really large splits are being truncated because cursors are killed before all the data has been read.
 
 #####`mongo.input.lazy_bson`
 Defaults to false, which will decode the BSON docs into BasicBSONObjects for Mapper. True will decode docs into LazyBSONObjects.
 
+#####`mongo.input.mongos_hosts`
+specify space-delimited [MongoDB connection strings](http://docs.mongodb.org/manual/reference/connection-string/) giving the addresses to one or more mongos instances. Mongoses specified in this option will be read from in round-robin fashion.
+
+#####`mongo.input.key`
+a key that names a field in each MongoDB document that should be used as the value for the key in each Mapper. This is `_id` by default.
+
 
 ### Split Options
 
 Configure how the connector creates splits.
+
+#####`mongo.splitter.class`
+The name of the Splitter class to use. If left unset, the MongoDB Hadoop Connector will attempt to make a best guess as to what Splitter to use. The Hadoop connector provides the following Splitters:
+- `com.mongodb.hadoop.splitter.StandaloneMongoSplitter`
+- `com.mongodb.hadoop.splitter.ShardMongoSplitter`
+- `com.mongodb.hadoop.splitter.ShardChunkMongoSplitter`
+- `com.mongodb.hadoop.splitter.MultiMongoCollectionSplitter`
 
 #####`mongo.input.split.use_range_queries`
 
@@ -104,6 +138,9 @@ Sets `slaveOk` on all outbound connections when reading data from splits. This i
 
 When reading data for splits, query the shard directly rather than via the `mongos`. This may produce inaccurate results if there are aborted/incomplete chunk migrations in process during execution of the job - to ensure correctness when using this setting, disable the balancer while running the job and also set `mongo.input.split.read_shard_chunks` to `true`.
 
+#####`mongo.input.split.read_shard_chunks`
+Use the [chunk](http://docs.mongodb.org/manual/core/sharding-chunk-splitting/) boundaries on a MongoDB sharded cluster's [config server](http://docs.mongodb.org/manual/core/sharded-cluster-config-servers/) to determine input splits. Chunk data is read through one or more mongos instances, as described in the connection string provided to `mongo.input.uri` or in `mongo.input.mongos_hosts`. If both this option and `mongo.input.split.read_from_shards` are true, then this option takes priority.
+
 #####`mongo.input.split.split_key_pattern`
 
 If you want to customize that split point for efficiency reasons (such as different distribution) on an un-sharded collection, you may set this to any valid field name. The restriction on this key name are the *exact same rules* as when sharding an existing MongoDB Collection.  You must have an index on the field, and follow the other rules outlined in the docs.
@@ -111,6 +148,9 @@ If you want to customize that split point for efficiency reasons (such as differ
 #####`bson.split.read_splits`
 
 When set to `true`, will attempt to read + calculate split points for each BSON file in the input. When set to `false`, will create just *one* split for each input file, consisting of the entire length of the file. Defaults to `true`.
+
+#####`mongo.input.split_size`
+The split size when computing splits with `StandaloneMongoSplitter`. Defaults to 8MB.
 
 ##### `mapreduce.input.fileinputformat.split.minsize`
 
@@ -128,9 +168,20 @@ Automatically save any split information calculated for input files, by writing 
 
 Build a `.splits` file on the fly when constructing an output .BSON file. Defaults to `false`.
 
+#####`bson.split.splits_path`
+the location where `.splits` files should go. If left unset, `.splits` files will go into the same directory as their BSON file counterpart, or into the current working directory.
+
 
 ### Miscellaneous Options
 
 ##### `bson.pathfilter.class`
 
 Set the class name for a `[PathFilter](http://hadoop.apache.org/docs/current/api/org/apache/hadoop/fs/PathFilter.html)` to filter which files to process when scanning directories for bson input files. Defaults to `null` (no additional filtering). You can set this value to `com.mongodb.hadoop.BSONPathFilter` to restrict input to only files ending with the ".bson" extension.
+
+#####`mongo.job.verbose`
+
+When set to `true`, turns on INFO-level logging for the Job.
+
+#####`mongo.job.background`
+
+When set to `true`, runs the Job in the background. If set to `false`, the RunningJob blocks until the Job is finished. See http://hadoop.apache.org/docs/current/api/org/apache/hadoop/mapred/RunningJob.html#waitForCompletion%28%29.
