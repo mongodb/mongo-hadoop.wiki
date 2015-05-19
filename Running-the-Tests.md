@@ -1,8 +1,17 @@
 This page describes how to run any of the tests included in this project.
 
-There are two separate sets of tests: the Pig integration tests, and everything else. The reason that the Pig integration tests are isolated from everything else is the lack of a convenient Java client for Pig.
+### Setup
 
-### Running Tests for Hive, MapReduce, Flume, Streaming, and Pig Unit Tests
+There are a few influential environment variables that you may want to set before running the tests. These are:
+
+- `MONGO_INPUT_URI` is the value for `mongo.input.uri` to use when running any of the examples.
+- `MONGO_AUTH_URI` is the value for `mongo.auth.uri` to use when running any of the examples.
+- `MONGO_USER` is the username to use when trying to authenticate against the "admin" database. This is currently only used for `mongorestore` when importing the Enron emails data set for the "enronEmails" example.
+- `MONGO_PASSWORD` is the password for the above user.
+
+**MongoDB not included.** Make sure to start MongoDB on port 27017 listening on "localhost" before running the tests. The test suite will automatically download, install, and run a Hadoop cluster, however.
+
+### Running the Tests
 You can run this entire test suite with Gradle:
 
     ./gradlew test
