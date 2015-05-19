@@ -2,7 +2,9 @@
 
 This page describes options that can be set on the JVM with `-D` to configure the MongoDB Hadoop Connector. For example:
 
-    bin/hadoop jar MyJob.jar com.enterprise.JobMainClass -Dmongo.input.uri=mongodb://...
+    bin/hadoop jar MyJob.jar com.enterprise.JobMainClass \
+        -Dmongo.input.split.read_shard_chunks=true \
+        -Dmongo.input.uri=mongodb://...
 
 Jump to [MapReduce options](#mapreduce-options), [input/output options](#input-and-output-options), or [miscellaneous options](#miscellaneous-options).
 
@@ -24,16 +26,16 @@ Configure types and classes used in MapReduce jobs.
  sets the class to be used as the implementation for `Partitioner`
 
 #####`mongo.job.mapper.output.key`
-sets the output class of the key produced by your `Mapper` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
+sets the output class of the key produced by your `Mapper`. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
 
 #####`mongo.job.mapper.output.value`
-sets the output class of the value produced by your `Mapper` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
+sets the output class of the value produced by your `Mapper`. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
 
 #####`mongo.job.output.key`
-sets the output class of the key produced by your `Reducer` function.
+sets the output class of the key produced by your `Reducer`.
 
 #####`mongo.job.output.value`
-sets the output class of the value produced by your `Reducer` function. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
+sets the output class of the value produced by your `Reducer`. It may be necessary to set this value if the output types of your `Mapper` and `Reducer` classes are not the same.
 
 #####`mongo.job.sort_comparator`
 the Comparator to use in the Job. Note that keys emitted by Mappers either need to be `WritableComparable`, or you need to specify a Comparator capable of comparing the key type emitted by Mappers.
@@ -41,7 +43,7 @@ the Comparator to use in the Job. Note that keys emitted by Mappers either need 
 
 ### Input and Output Options
 
-Configure the way the connector reads from and writes to MongoDB.
+Configure the way the connector reads from and writes to MongoDB or BSON.
 
 #####`mongo.job.input.format`
 the InputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoInputFormat` and `BSONFileInputFormat` for reading from live MongoDB clusters and BSON dumps, respectively.
@@ -50,19 +52,21 @@ the InputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoI
 the OutputForamt class to use. The MongoDB Hadoop Connector provides two: `MongoOutputFormat` and `BSONFileOutputFormat` for writing to live MongoDB clusters and BSON files, respectively.
 
 #####`mongo.auth.uri`
- specify an auxiliary [mongo URI](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
+ specify an auxiliary [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
 
 #####`mongo.input.uri`
 specify one or more input collections (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a
-[mongo URI](http://docs.mongodb.org/manual/reference/connection-string/), and by specifying options you can control how and where the input is read from.
+[MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/), and by specifying options you can control how and where the input is read from.
 
 **Examples**:
 
-`mongodb://joe:12345@weyland-yutani:27017/analytics.users?readPreference=secondary` - Authenticate with "joe"/"12345" and read from only nodes in state SECONDARY from the collection "users" in database "analytics".
-`mongodb://sue:12345@weyland-yutani:27017/production.customers?readPreferenceTags=dc:tokyo,type:hadoop` - Authenticate with "joe"/"12345" and read the collection "users" in database "analytics" from only nodes tagged with "dc:tokyo" and "type:hadoop" from the collection "users" in database "analytics".
+- `mongodb://joe:12345@weyland-yutani:27017/analytics.users?readPreference=secondary`
+   Authenticate as "joe" with the password "12345" and read from only SECONDARY nodes from the "users" collection in the database "analytics".
+- `mongodb://sue:12345@weyland-yutani:27017/production.customers?readPreferenceTags=dc:tokyo,type:hadoop`
+   Authenticate "joe" with the password "12345" and read the "users" collection in database "analytics" only on nodes tagged with "dc:tokyo" and "type:hadoop".
 
 #####`mongo.output.uri`
-specify an output collection URI to write the output to. If using a sharded cluster, you can specify a space-delimited list of URIs referring to separate  mongos instances and the output records will be written to them in round-robin fashion to improve throughput and avoid overloading a single mongos.
+A [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) describing the destionation to which to write. **Deprecated:** If using a sharded cluster, you can specify a space-delimited list of URIs referring to separate mongos instances and the output records will be written to them in round-robin fashion to improve throughput and avoid overloading a single mongos (*the MongoDB Java Driver does this automatically, so this is unnecessary. Just provide all mongos addresses in a single connection string.*).
 
 #####`mongo.input.query`
  filter the input collection with a query. This query must be represented in JSON format, and use the [MongoDB extended JSON format](http://docs.mongodb.org/manual/reference/mongodb-extended-json/) to represent non-native JSON data types like ObjectIds, Dates, etc.
@@ -87,17 +91,25 @@ the cursor [limit](http://docs.mongodb.org/manual/reference/method/cursor.limit/
 the cursor [skip](http://docs.mongodb.org/manual/reference/method/cursor.skip/) on each split.
 
 #####`mongo.input.notimeout`
-Set notimeout on the cursor when reading each split. This can be necessary if really large splits are being truncated because cursors are killed before all the data has been read.
+Set [`noTimeout`](http://docs.mongodb.org/manual/reference/method/cursor.addOption/#DBQuery.Option.noTimeout) on the cursor when reading each split. This can be necessary if really large splits are being truncated because cursors are killed before all the data has been read.
 
 #####`mongo.input.lazy_bson`
-Defaults to false, which will decode the BSON docs into BasicBSONObjects for Mapper. True will decode docs into LazyBSONObjects.
+Defaults to false, which will decode documents into `BasicBSONObjects` for Mapper. Setting this option to true will decode docs into `LazyBSONObjects`.
 
 #####`mongo.input.mongos_hosts`
-specify space-delimited [MongoDB connection strings](http://docs.mongodb.org/manual/reference/connection-string/) giving the addresses to one or more mongos instances. Mongoses specified in this option will be read from in round-robin fashion.
+specify space-delimited [MongoDB connection strings](http://docs.mongodb.org/manual/reference/connection-string/) giving the addresses to one or more mongos instances. Mongoses specified in this option will be read from in round-robin fashion. **Deprecated:** The MongoDB Java Driver does this automatically, so you can just provide a list of mongos addresses in a single connection string.
 
 #####`mongo.input.key`
-a key that names a field in each MongoDB document that should be used as the value for the key in each Mapper. This is `_id` by default.
+a key that names a field in each MongoDB document that should be used as the value for the key in each Mapper. This is `_id` by default. "Dot-separated" keys are supported to access nested fields, or fields contained within arrays. For example, the key `location.addresses.0.street` will be "Sesame" in the following document:
 
+    {
+      "location": {
+         "addresses": [
+           {"street": "Sesame", ...},
+           {"street": "Embarcadero", ...}
+         ]
+      }
+    }
 
 ### Split Options
 
@@ -112,7 +124,7 @@ The name of the Splitter class to use. If left unset, the MongoDB Hadoop Connect
 
 #####`mongo.input.split.use_range_queries`
 
-This setting causes data to be read from mongo by adding `$gte/$lt` clauses to the query for limiting the boundaries of each split, instead of the default behavior of limiting with `$min/$max`. This may be useful in cases when using `mongo.input.query` is being used to filter mapper input, but the index that would be used by `$min/$max` is less selective than the query and indexes. Setting this to `'true'` lets the MongoDB server select the best index possible and still. This defaults to '`false'` if not set.
+This setting causes data to be read from mongo by adding `$gte/$lt` clauses to the query for limiting the boundaries of each split, instead of the default behavior of limiting with `$min/$max`. This may be useful in cases when using `mongo.input.query` is being used to filter mapper input, but the index that would be used by `$min/$max` is less selective than the query and indexes. Setting this to `'true'` lets the MongoDB server select the best index possible and still. This defaults to `false` if not set.
 
 **Limitations**
 
@@ -136,7 +148,7 @@ Sets `slaveOk` on all outbound connections when reading data from splits. This i
 
 #####`mongo.input.split.read_from_shards`
 
-When reading data for splits, query the shard directly rather than via the `mongos`. This may produce inaccurate results if there are aborted/incomplete chunk migrations in process during execution of the job - to ensure correctness when using this setting, disable the balancer while running the job and also set `mongo.input.split.read_shard_chunks` to `true`.
+When reading data for splits, query the shard directly rather than via the `mongos`. *This may produce inaccurate results if there are aborted/incomplete chunk migrations in process during execution of the job*. Make sure to [turn off the balancer](http://docs.mongodb.org/manual/tutorial/manage-sharded-cluster-balancer/#disable-the-balancer) and [clean up orphaned chunks](http://docs.mongodb.org/manual/reference/command/cleanupOrphaned/) before using this option.
 
 #####`mongo.input.split.read_shard_chunks`
 Use the [chunk](http://docs.mongodb.org/manual/core/sharding-chunk-splitting/) boundaries on a MongoDB sharded cluster's [config server](http://docs.mongodb.org/manual/core/sharded-cluster-config-servers/) to determine input splits. Chunk data is read through one or more mongos instances, as described in the connection string provided to `mongo.input.uri` or in `mongo.input.mongos_hosts`. If both this option and `mongo.input.split.read_from_shards` are true, then this option takes priority.
