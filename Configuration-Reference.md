@@ -62,7 +62,7 @@ specify one or more input collections (including auth and readPreference options
 
 - `mongodb://joe:12345@weyland-yutani:27017/analytics.users?readPreference=secondary`
    Authenticate as "joe" with the password "12345" and read from only SECONDARY nodes from the "users" collection in the database "analytics".
-- `mongodb://sue:12345@weyland-yutani:27017/production.customers?readPreferenceTags=dc:tokyo,type:hadoop`
+- `mongodb://joe:12345@weyland-yutani:27017/production.customers?readPreferenceTags=dc:tokyo,type:hadoop`
    Authenticate "joe" with the password "12345" and read the "users" collection in database "analytics" only on nodes tagged with "dc:tokyo" and "type:hadoop".
 
 #####`mongo.output.uri`
