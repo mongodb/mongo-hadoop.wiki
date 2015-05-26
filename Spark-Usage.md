@@ -13,7 +13,7 @@ This goes through the basics of setting up your Spark project to use MongoDB as 
 
 1. Create a new `Configuration` so we can set options on the MongoDB Hadoop Connector.
 2. Create a new `RDD` by calling the `newAPIHadoopRDD` method on a `SparkContext` object, passing in the `Configuration` and the `InputFormat` class we want to use, based on whether we want to read from a live cluster or a BSON snapshot.
-3. When we're ready to save data back into MongoDB or a BSON file, we'll call the `saveAsNewAPIHadoopFile` on the RDD with the `OutputFormat` class we want.
+3. When we're ready to save data back into MongoDB or a BSON file, we'll call the `saveAsNewAPIHadoopFile` method on the RDD with the `OutputFormat` class we want.
 
 Here's a basic runthrough:
 
