@@ -19,7 +19,7 @@ In cases where you need extra privileges (such as when calling `splitVector`, fo
 
 ### Using SSL
 
-The Hadoop connector supports SSL through the MongoDB Java Driver, which in turn supports SSL through the JDK itself. To enable SSL, enable the [ssl option](http://docs.mongodb.org/manual/reference/connection-string/#uri.ssl) in the input/output connection strings passed to `mongo.input.uri` and `mongo.output.uri`, respectively. [Example](#using-ssl-and-the-3x-java-driver).
+The Hadoop connector supports SSL through the MongoDB Java Driver, which in turn supports SSL through the JDK itself. To enable SSL, enable the [ssl option](http://docs.mongodb.org/manual/reference/connection-string/#uri.ssl) in the input/output connection strings passed to `mongo.input.uri` and `mongo.output.uri`, respectively. [Example](https://github.com/mongodb/mongo-hadoop/wiki/Usage-with-Authentication#using-ssl-and-the-3x-mongodb-java-driver).
 
 ### Examples
 
