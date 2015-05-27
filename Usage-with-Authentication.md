@@ -3,9 +3,9 @@ This page will outline how to configure the MongoDB Hadoop Connector to authenti
 ### Create Users with the Right Privileges
 
 The Hadoop connector may need to do the following, depending on your configuration:
-- Run the `splitVector` command (only when the input is not sharded).
-- Read the `config.shards` collection (only when the input is sharded).
-- Run the `collStats` command (only when the input is not sharded but still behind a mongos).
+- Run the [`splitVector`](http://docs.mongodb.org/manual/reference/command/splitVector/#dbcmd.splitVector) command (only when the input is not sharded).
+- Read the [`config.shards`](http://docs.mongodb.org/manual/reference/config-database/#config.shards) collection (only when the input is sharded).
+- Run the [`collStats`](http://docs.mongodb.org/manual/reference/command/collStats/) command (only when the input is not sharded but still behind a mongos).
 - Read from input collections, including reading directly from shards, in the case of `MongoShardSplitter` (whenever the input is from MongoDB).
 - Write to output collections (whenever the output is to MongoDB).
 
