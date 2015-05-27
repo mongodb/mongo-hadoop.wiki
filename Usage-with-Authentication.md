@@ -17,6 +17,42 @@ Credentials are passed to the Hadoop connector through [MongoDB connection strin
 
 In cases where you need extra privileges (such as when calling `splitVector`, for example), the Hadoop connector needs to be able to authenticate against the "admin" database. Pass these credentials into the [`mongo.auth.uri`](https://github.com/mongodb/mongo-hadoop/wiki/Configuration-Reference#mongoauthuri) option. Note that because the connection string is a URI, you can pass in a different host from `mongo.input.uri` here. This is handy when the `admin` database is located on a different host in your MongoDB cluster. **N.B.** When writing output back to MongoDB, the Hadoop connector will use the credentials in `mongo.auth.uri` over `mongo.input.uri` to authenticate before writing.
 
+### Using SSL
+
+The Hadoop connector supports SSL through the MongoDB Java Driver, which in turn supports SSL through the JDK itself. To enable SSL, enable the [ssl option](http://docs.mongodb.org/manual/reference/connection-string/#uri.ssl) in the input/output connection strings passed to `mongo.input.uri` and `mongo.output.uri`, respectively. [Example](#using-ssl-and-the-3x-java-driver).
+
 ### Examples
 
-Coming soon.
+#### Basic
+
+    hadoop jar \
+      -libjars mongo-hadoop.jar,mongo-java-driver.jar \
+      -Dmongo.input.uri=mongodb://user:password@mongodb-server:27017/database.collection \
+      -Dmongo.output.uri=mongodb://user2:password2@mongodb-server:27017/database2.collection2
+
+#### Authenticating against "admin"
+
+If "administrator" also has read/write privileges on your input collection:
+
+    hadoop jar \
+      -libjars mongo-hadoop.jar,mongo-java-driver.jar \
+      -Dmongo.input.uri=mongodb://mongodb-server:27017/database.collection \
+      -Dmongo.auth.uri=mongodb://administrator:password@mongodb-server:27017/admin
+
+If "administrator" does *not* have read/write privileges on your input collection, but "user" does:
+
+    hadoop jar \
+      -libjars mongo-hadoop.jar,mongo-java-driver.jar \
+      -Dmongo.input.uri=mongodb://user:password@mongodb-server:27017/database.collection \
+      -Dmongo.auth.uri=mongodb://administrator:password@mongodb-server:27017/admin
+
+#### Using SSL and the 3.x MongoDB Java Driver
+
+    hadoop jar \
+      -libjars mongo-hadoop.jar,mongo-java-driver.jar \
+      -Dmongo.input.uri=mongodb://mongodb-server:27017/database.collection?ssl=true \
+      -Dmongo.auth.uri=mongodb://user:password@mongodb-server:27017/admin?ssl=true \
+      -Djavax.net.ssl.trustStore=/path/to/trust/store \
+      -Djavax.net.ssl.trustStorePassword=trustStorePassword
+
+See also the [SSL Reference](http://mongodb.github.io/mongo-java-driver/3.1/driver/reference/connecting/ssl/) for using SSL with the MongoDB Java Driver.
