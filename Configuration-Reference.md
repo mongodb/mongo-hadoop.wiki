@@ -49,7 +49,7 @@ Configure the way the connector reads from and writes to MongoDB or BSON.
 the InputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoInputFormat` and `BSONFileInputFormat` for reading from live MongoDB clusters and BSON dumps, respectively.
 
 #####`mongo.job.output.format`
-the OutputForamt class to use. The MongoDB Hadoop Connector provides two: `MongoOutputFormat` and `BSONFileOutputFormat` for writing to live MongoDB clusters and BSON files, respectively.
+the OutputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoOutputFormat` and `BSONFileOutputFormat` for writing to live MongoDB clusters and BSON files, respectively.
 
 #####`mongo.auth.uri`
  specify an auxiliary [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
