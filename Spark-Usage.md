@@ -29,7 +29,7 @@ mongodbConfig.set("mongo.job.input.format",
 // If using BSON, use "mapred.input.dir" to configure the directory
 // where BSON files are located instead.
 mongodbConfig.set("mongo.input.uri",
-                  "mongodb://localhost:27017/db.collection")
+                  "mongodb://localhost:27017/db.collection");
 
 // Create an RDD backed by the MongoDB collection.
 JavaPairRDD<Object, BSONObject> documents = sc.newAPIHadoopRDD(
