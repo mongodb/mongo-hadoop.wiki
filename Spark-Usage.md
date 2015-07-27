@@ -57,8 +57,6 @@ JavaPairRDD<Object, BSONObject> documents = sc.newAPIHadoopRDD(
 
 // Create a separate Configuration for saving data back to MongoDB.
 Configuration outputConfig = new Configuration();
-outputConfig.set("mongo.output.format",
-                 "com.mongodb.hadoop.MongoOutputFormat");
 outputConfig.set("mongo.output.uri",
                  "mongodb://localhost:27017/output.collection");
 
@@ -73,17 +71,12 @@ documents.saveAsNewAPIHadoopFile(
 );
 
 // We can also save this back to a BSON file.
-Configuration bsonOutputConfig = new Configuration();
-bsonOutputConfig.set(
-    "mongo.job.output.format",
-    "com.mongodb.hadoop.BSONFileOutputFormat"
-);
 documents.saveAsNewAPIHadoopFile(
     "hdfs://localhost:8020/user/spark/bson-demo",
     Object.class,
     BSONObject.class,
     BSONFileOutputFormat.class,
-    bsonOutputConfig
+    new Configuration()
 );
 ```
 
@@ -104,8 +97,6 @@ object SparkExample extends App {
   val mongoConfig = new Configuration()
   // MongoInputFormat allows us to read from a live MongoDB instance.
   // We could also use BSONFileInputFormat to read BSON snapshots.
-  mongoConfig.set("mongo.job.input.format",
-    "com.mongodb.hadoop.MongoInputFormat")
   // MongoDB connection string naming a collection to read.
   // If using BSON, use "mapred.input.dir" to configure the directory
   // where the BSON files are located instead.
@@ -124,8 +115,6 @@ object SparkExample extends App {
 
   // Create a separate Configuration for saving data back to MongoDB.
   val outputConfig = new Configuration()
-  outputConfig.set("mongo.output.format",
-    "com.mongodb.hadoop.MongoOutputFormat")
   outputConfig.set("mongo.output.uri",
     "mongodb://localhost:27017/output.collection")
 
@@ -140,14 +129,11 @@ object SparkExample extends App {
 
   // We can also save this back to a BSON file.
   val bsonOutputConfig = new Configuration()
-  bsonOutputConfig.set("mongo.job.output.format",
-    "com.mongodb.hadoop.BSONFileOutputFormat")
   documents.saveAsNewAPIHadoopFile(
     "hdfs://localhost:8020/user/spark/bson-demo",
     classOf[Object],
     classOf[BSONObject],
-    classOf[BSONFileOutputFormat[Object, BSONObject]],
-    bsonOutputConfig)
+    classOf[BSONFileOutputFormat[Object, BSONObject]])
 }
 ```
 
