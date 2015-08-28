@@ -3,6 +3,7 @@ Frequently Asked questions:
 - [What types of shard keys are supported by the `ShardChunkMongoSplitter`?](#what-types-of-shard-keys-are-supported-by-the-shardchunkmongosplitter)
 - [`java.lang.IncompatibleClassChangeError: Found class XXX, but interface was expected`](#javalangincompatibleclasschangeerror-found-class-xxx-but-interface-was-expected)
 - [Are UUIDs supported by the connector?](#are-uuids-supported-by-the-connector)
+- [I get a `ClassNotFoundException` when using the connector. What do I do?](#i-get-a-classnotfoundexception-when-using-the-connector-what-do-i-do)
 
 ### What types of shard keys are supported by the `ShardChunkMongoSplitter`?
 
