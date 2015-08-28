@@ -9,7 +9,9 @@ This page describes how to use the MongoDB Hadoop Connector with Spark.
    includes instructions for use with [Maven](https://maven.apache.org/) and
    [Gradle](http://gradle.org/). For Spark, all you need is the "core" jar.
 2. Get a JAR for the
-   [MongoDB Java Driver](http://docs.mongodb.org/ecosystem/drivers/java/).
+   [MongoDB Java Driver](http://docs.mongodb.org/ecosystem/drivers/java/). The
+   connector requires at least version 3.0.0 of the driver "uber" jar (called
+   "mongo-java-driver.jar").
 
 These are the only two depencies for building a project using Spark and MongoDB.
 
