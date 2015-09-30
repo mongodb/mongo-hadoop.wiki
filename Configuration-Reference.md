@@ -160,20 +160,20 @@ If you want to customize that split point for efficiency reasons (such as differ
 #####`mongo.input.split.split_key_min`
 
 Lower-bound for splits created using the index described by
-[`mongo.input.split.split_key_pattern`](#mongoinputsplit_key_pattern). This
+[`mongo.input.split.split_key_pattern`](#mongoinputsplitsplit_key_pattern). This
 value must be set to a JSON string that describes a point in the index. This
 setting must be used in conjunction with
-[`mongo.input.split.split_key_pattern`](#mongoinputsplit_key_pattern) and
-[`mongo.input.split.split_key_max`](#mongoinputsplit_key_max).
+[`mongo.input.split.split_key_pattern`](#mongoinputsplitsplit_key_pattern) and
+[`mongo.input.split.split_key_max`](#mongoinputsplitsplit_key_max).
 
 #####`mongo.input.split.split_key_max`
 
 Upper-bound for splits created using the index described by
-[`mongo.input.split.split_key_pattern`](#mongoinputsplit_key_pattern). This
+[`mongo.input.split.split_key_pattern`](#mongoinputsplitsplit_key_pattern). This
 value must be set to a JSON string that describes a point in the index. This
 setting must be used in conjunction with
-[`mongo.input.split.split_key_pattern`](#mongoinput_key_pattern) and
-[`mongo.input.split.split_key_min`](#mongoinputsplit_key_min).
+[`mongo.input.split.split_key_pattern`](#mongoinputsplitsplit_key_pattern) and
+[`mongo.input.split.split_key_min`](#mongoinputsplitsplit_key_min).
 
 #####`bson.split.read_splits`
 
