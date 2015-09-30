@@ -157,6 +157,24 @@ Use the [chunk](http://docs.mongodb.org/manual/core/sharding-chunk-splitting/) b
 
 If you want to customize that split point for efficiency reasons (such as different distribution) on an un-sharded collection, you may set this to any valid field name. The restriction on this key name are the *exact same rules* as when sharding an existing MongoDB Collection.  You must have an index on the field, and follow the other rules outlined in the docs.
 
+#####`mongo.input.split.split_key_min`
+
+Lower-bound for splits created using the index described by
+[`mongo.input.split.split_key_pattern`](#mongo.input.split_key_pattern). This
+value must be set to a JSON string that describes a point in the index. This
+setting must be used in conjunction with
+[`mongo.input.split.split_key_pattern`](#mongo.input.split_key_pattern) and
+[`mongo.input.split.split_key_max`](#mongo.input.split_key_max).
+
+#####`mongo.input.split.split_key_max`
+
+Upper-bound for splits created using the index described by
+[`mongo.input.split.split_key_pattern`](#mongo.input.split_key_pattern). This
+value must be set to a JSON string that describes a point in the index. This
+setting must be used in conjunction with
+[`mongo.input.split.split_key_pattern`](#mongo.input.split_key_pattern) and
+[`mongo.input.split.split_key_min`](#mongo.input.split_key_min).
+
 #####`bson.split.read_splits`
 
 When set to `true`, will attempt to read + calculate split points for each BSON file in the input. When set to `false`, will create just *one* split for each input file, consisting of the entire length of the file. Defaults to `true`.
