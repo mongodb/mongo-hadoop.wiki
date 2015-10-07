@@ -5,6 +5,7 @@ The mongo-hadoop provides integrations for a number of different Hadoop framewor
 - **core** - MapReduce integration and abstractions that are reusable by the other modules.
 - **hive** - Apache Hive inegration
 - **pig** - Apache Pig integration
+- **spark** - Apache Spark integration (currently necessary only for PySpark support)
 - **flume** - Apache Flume integration
 - **streaming** - Hadoop Streaming integration
 
