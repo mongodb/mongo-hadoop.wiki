@@ -58,6 +58,26 @@ STORED BY 'com.mongodb.hadoop.hive.MongoStorageHandler'
 TBLPROPERTIES('mongo.uri'='<MongoURI>');
 ```
 
+There are two ways to specify what MongoDB collection should back the Hive
+table. In the example above, the `mongo.uri` table property specifies a MongoDB
+connection string that points to a collection. This stores the URI in the table,
+which may be unsuitable if you pass credentials (such as `username:password`) as
+part of the connection string. It is also possible to specify the connection
+string in a [properties](https://en.wikipedia.org/wiki/.properties) file like
+this:
+
+```
+# HiveTable.properties
+mongo.input.uri=mongodb://...
+```
+
+You can provide the path to the properties file using the `mongo.properties.path` table parameter:
+
+```
+CREATE TABLE ...
+TBLPROPERTIES('mongo.properties.path'='HiveTable.properties')
+```
+
 You must specify what collection in MongoDB should correspond to the MongoDB-based Hive table, using the `mongo.uri` parameter in 
 `TBLPROPERTIES`. `<MongoURI>` has to be a valid MongoDB connection URI string. See 
 [this](http://docs.mongodb.org/manual/reference/connection-string/) for more details. The referenced collection doesn't have to empty when 
