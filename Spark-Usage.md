@@ -18,7 +18,7 @@ These are the only two depencies for building a project using Spark and MongoDB.
 ### Basic Usage
 
 See example code in [Java](#java-example), [Scala](#scala-example) or
-[Python](#python-example) (**warning**: PySpark support is still experimental!).
+[Python](#python-example).
 
 These examples go through the basics of setting up your Spark project to use
 MongoDB as a source or a sink.  At a high level, here's what we're going to do:
@@ -141,8 +141,22 @@ object SparkExample extends App {
 
 ##### Python Example
 
+mongo-hadoop now includes a Python package called `pymongo-spark`, which allows
+PySpark to interact with [PyMongo](https://pypi.python.org/pypi/pymongo), the
+MongoDB Python driver. It is *highly recommended* that you use this library when
+working with PySpark and MongoDB.
+
+This example gives a very basic demonstration of how to use the library. For
+other information, such as how to install pymongo-spark, please consult the
+[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
+for the package.
+
 ```python
 from pyspark import SparkContext, SparkConf
+
+import pymongo_spark
+# Important: activate pymongo_spark.
+pymongo_spark.activate()
 
 
 def main():
@@ -150,38 +164,21 @@ def main():
     sc = SparkContext(conf=conf)
 
     # Create an RDD backed by the MongoDB collection.
-    # MongoInputFormat allows us to read from a live MongoDB instance.
-    # We could also use BSONFileInputFormat to read BSON snapshots.
-    rdd = sc.newAPIHadoopRDD(
-        inputFormatClass='com.mongodb.hadoop.MongoInputFormat',
-        keyClass='org.apache.hadoop.io.Text',
-        valueClass='org.apache.hadoop.io.MapWritable',
-        conf={
-            'mongo.input.uri': 'mongodb://localhost:27017/db.collection'
-        }
-    )
+    # This RDD *does not* contain key/value pairs, just documents.
+    # If you want key/value pairs, use the mongoPairRDD method instead.
+    rdd = sc.mongoRDD('mongodb://localhost:27017/db.collection')
 
-    # Save this RDD as a Hadoop "file".
-    # The path argument is unused; all documents will go to "mongo.output.uri".
-    rdd.saveAsNewAPIHadoopFile(
-        path='file:///this-is-unused',
-        outputFormatClass='com.mongodb.hadoop.MongoOutputFormat',
-        keyClass='org.apache.hadoop.io.Text',
-        valueClass='org.apache.hadoop.io.MapWritable',
-        conf={
-            'mongo.output.uri': 'mongodb://localhost:27017/output.collection'
-        }
-    )
+    # Save this RDD back to MongoDB as a different collection.
+    rdd.saveToMongoDB('mongodb://localhost:27017/db.other.collection')
 
-    # We can also save this back to a BSON file.
-    rdd.saveAsNewAPIHadoopFile(
-        path='hdfs://localhost:8020/user/spark/bson-demo',
-        outputFormatClass='com.mongodb.hadoop.BSONFileOutputFormat',
-        keyClass='org.apache.hadoop.io.Text',
-        valueClass='org.apache.hadoop.io.MapWritable'
-    )
-
+    # You can also read and write BSON:
+    bson_rdd = sc.BSONFileRDD('/path/to/file.bson')
+    bson_rdd.saveToBSON('/path/to/bson/output')
 
 if __name__ == '__main__':
     main()
 ```
+
+Please find complete documentation in the
+[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
+for pymongo-spark.
