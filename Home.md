@@ -11,7 +11,7 @@ Installation instructions and configuration options for specific parts of the Ha
 - [Hadoop Streaming](wiki/Streaming-Usage)
 - [MapReduce](wiki/MapReduce-Usage)
 - [Spark](wiki/Spark-Usage)
-- [MapReduce with BSON and BSON Configuration Options](wiki/Using-BSON-with-MapReduce)
+- [Using BSON Files for Input/Output](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
 
