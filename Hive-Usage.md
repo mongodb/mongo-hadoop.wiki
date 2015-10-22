@@ -11,7 +11,7 @@ BSON-based Hive tables can be:
 
 1. Obtain the MongoDB Hadoop Connector. You can either [build it](https://github.com/mongodb/mongo-hadoop#building) or [download the jars](https://github.com/mongodb/mongo-hadoop/releases). For Hive, you'll need the "core" jar and the "hive" jar.
 2. Get a JAR for the [MongoDB Java Driver](http://docs.mongodb.org/ecosystem/drivers/java/). The connector requires at least version 3.0.0 of the driver "uber" jar (called "mongo-java-driver.jar").
-3. In your Hive script, use `ADD JAR` commands to include these JARs (core, hive, and the Java driver), e.g., `ADD JAR /path-to/mongo-hadoop-hive-<version>.jar`.
+3. In your Hive script, use `ADD JAR` commands to include these JARs (core, hive, and the Java driver), e.g., `ADD JAR /path-to/mongo-hadoop-hive-<version>.jar;`.
 
 ## Requirements
 
