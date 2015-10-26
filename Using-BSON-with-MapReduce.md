@@ -12,6 +12,8 @@ BSON snapshot has a one-time, predictable cost.
 
 ##### Splitting and Compressing BSON Using BSONSplitter
 
+**mongo-hadoop 1.5 new feature** - This is not yet available in mapred.BSONFileInputFormat
+
 The `com.mongodb.hadoop.splitter.BSONSplitter` class can be run as an executable
 program that splits and compresses BSON files (possibly also writing them to
 another filesystem like HDFS). This class is contained in
