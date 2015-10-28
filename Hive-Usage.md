@@ -1,7 +1,7 @@
 Hive Support
 ============
 By default, any table created in Hive is HDFS-based; that is, the metadata and underlying rows of data associated with the table is stored 
-n HDFS. Mongo-Hadoop now supports the creation of MongoDB-based Hive tables and BSON-based Hive tables. Both MongoDB-based Hive tables and 
+in HDFS. Mongo-Hadoop now supports the creation of MongoDB-based Hive tables and BSON-based Hive tables. Both MongoDB-based Hive tables and 
 BSON-based Hive tables can be:
 
 * Queried just like HDFS-based Hive tables. 
