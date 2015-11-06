@@ -18,7 +18,7 @@ These are the only two depencies for building a project using Spark and MongoDB.
 ### Basic Usage
 
 See example code in [Java](#java-example), [Scala](#scala-example) or
-[Python](#python-example).
+[Python](#python-example-stable-release).
 
 These examples go through the basics of setting up your Spark project to use
 MongoDB as a source or a sink.  At a high level, here's what we're going to do:
