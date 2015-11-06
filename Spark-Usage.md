@@ -139,12 +139,60 @@ object SparkExample extends App {
 }
 ```
 
-##### Python Example
+##### Python Example (Stable Release)
 
-mongo-hadoop now includes a Python package called `pymongo-spark`, which allows
-PySpark to interact with [PyMongo](https://pypi.python.org/pypi/pymongo), the
-MongoDB Python driver. It is *highly recommended* that you use this library when
-working with PySpark and MongoDB.
+```python
+from pyspark import SparkContext, SparkConf
+
+def main():
+    conf = SparkConf().setAppName("pyspark test")
+    sc = SparkContext(conf=conf)
+
+    # Create an RDD backed by the MongoDB collection.
+    # MongoInputFormat allows us to read from a live MongoDB instance.
+    # We could also use BSONFileInputFormat to read BSON snapshots.
+    rdd = sc.newAPIHadoopRDD(
+        inputFormatClass='com.mongodb.hadoop.MongoInputFormat',
+        keyClass='org.apache.hadoop.io.Text',
+        valueClass='org.apache.hadoop.io.MapWritable',
+        conf={
+            'mongo.input.uri': 'mongodb://localhost:27017/db.collection'
+        }
+    )
+
+    # Save this RDD as a Hadoop "file".
+    # The path argument is unused; all documents will go to "mongo.output.uri".
+    rdd.saveAsNewAPIHadoopFile(
+        path='file:///this-is-unused',
+        outputFormatClass='com.mongodb.hadoop.MongoOutputFormat',
+        keyClass='org.apache.hadoop.io.Text',
+        valueClass='org.apache.hadoop.io.MapWritable',
+        conf={
+            'mongo.output.uri': 'mongodb://localhost:27017/output.collection'
+        }
+    )
+
+    # We can also save this back to a BSON file.
+    rdd.saveAsNewAPIHadoopFile(
+        path='hdfs://localhost:8020/user/spark/bson-demo',
+        outputFormatClass='com.mongodb.hadoop.BSONFileOutputFormat',
+        keyClass='org.apache.hadoop.io.Text',
+        valueClass='org.apache.hadoop.io.MapWritable'
+    )
+
+
+if __name__ == '__main__':
+    main()
+```
+
+
+##### Python Example (unreleased/in master branch)
+
+mongo-hadoop now includes a Python package called `pymongo-spark` (*located only
+on Github*), which allows PySpark to interact with
+[PyMongo](https://pypi.python.org/pypi/pymongo), the MongoDB Python driver. It
+is *highly recommended* that you use this library when working with PySpark and
+MongoDB.
 
 This example gives a very basic demonstration of how to use the library. For
 other information, such as how to install pymongo-spark, please consult the
@@ -181,4 +229,6 @@ if __name__ == '__main__':
 
 Please find complete documentation in the
 [README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
-for pymongo-spark.
+for pymongo-spark. Please not that this feature is currently only available in
+the "master" branch, and that this code is not released on the Central
+Repository or for direct download from the Github page.
