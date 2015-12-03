@@ -5,6 +5,7 @@ Welcome to the Mongo Hadoop Connector wiki! This page provides an organized tabl
 Installation instructions and configuration options for specific parts of the Hadoop ecosystem.
 
 - [General Configuration](wiki/Configuration-Reference)
+- [Connecting Over SSL](https://github.com/mongodb/mongo-hadoop/wiki/Connecting-Over-SSL)
 - [Pig](wiki/Pig-Usage)
 - [Hive](wiki/Hive-Usage)
 - [Flume](wiki/Flume-Usage)
