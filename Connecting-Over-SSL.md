@@ -2,7 +2,7 @@ This page covers how to configure the MongoDB Hadoop Connector to connect to Mon
 
 ### Turning SSL On
 
-To turn on SSL, just set the `ssl` option in the connection string. This will be set in `mongo.input.uri`/`mongo.auth.uri` like this:
+To turn on SSL, just set the `ssl` option in the [connection string](https://docs.mongodb.org/manual/reference/connection-string/#uri.ssl). This will be set in [`mongo.input.uri`](https://github.com/mongodb/mongo-hadoop/wiki/Configuration-Reference#mongoinputuri)/[`mongo.auth.uri`](https://github.com/mongodb/mongo-hadoop/wiki/Configuration-Reference#mongoauthuri) like this:
 
     mongodb://hostname:port/database.collection?ssl=true
 
