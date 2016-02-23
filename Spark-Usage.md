@@ -10,7 +10,7 @@ This page describes how to use the MongoDB Hadoop Connector with Spark.
    [Gradle](http://gradle.org/). For Spark, all you need is the "core" jar.
 2. Get a JAR for the
    [MongoDB Java Driver](http://docs.mongodb.org/ecosystem/drivers/java/). The
-   connector requires at least version 3.0.0 of the driver "uber" jar (called
+   connector requires at least version 3.2.1 of the driver "uber" jar (called
    "mongo-java-driver.jar").
 
 These are the only two depencies for building a project using Spark and MongoDB.
@@ -139,7 +139,53 @@ object SparkExample extends App {
 }
 ```
 
-##### Python Example (Stable Release)
+##### Python Example
+
+As of version 1.5.0, mongo-hadoop now includes a Python package called
+`pymongo-spark`, which allows PySpark to interact with
+[PyMongo](https://pypi.python.org/pypi/pymongo), the MongoDB Python driver. It
+is *highly recommended* that you use this library when working with PySpark and
+MongoDB.
+
+This example gives a very basic demonstration of how to use the library. For
+other information, such as how to install pymongo-spark, please consult the
+[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
+for the package.
+
+```python
+from pyspark import SparkContext, SparkConf
+
+import pymongo_spark
+# Important: activate pymongo_spark.
+pymongo_spark.activate()
+
+
+def main():
+    conf = SparkConf().setAppName("pyspark test")
+    sc = SparkContext(conf=conf)
+
+    # Create an RDD backed by the MongoDB collection.
+    # This RDD *does not* contain key/value pairs, just documents.
+    # If you want key/value pairs, use the mongoPairRDD method instead.
+    rdd = sc.mongoRDD('mongodb://localhost:27017/db.collection')
+
+    # Save this RDD back to MongoDB as a different collection.
+    rdd.saveToMongoDB('mongodb://localhost:27017/db.other.collection')
+
+    # You can also read and write BSON:
+    bson_rdd = sc.BSONFileRDD('/path/to/file.bson')
+    bson_rdd.saveToBSON('/path/to/bson/output')
+
+if __name__ == '__main__':
+    main()
+```
+
+Please find complete documentation in the
+[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
+for pymongo-spark.
+
+
+##### Python Example (pre-1.5.0)
 
 ```python
 from pyspark import SparkContext, SparkConf
@@ -184,51 +230,3 @@ def main():
 if __name__ == '__main__':
     main()
 ```
-
-
-##### Python Example (unreleased/in master branch)
-
-mongo-hadoop now includes a Python package called `pymongo-spark` (*located only
-on Github*), which allows PySpark to interact with
-[PyMongo](https://pypi.python.org/pypi/pymongo), the MongoDB Python driver. It
-is *highly recommended* that you use this library when working with PySpark and
-MongoDB.
-
-This example gives a very basic demonstration of how to use the library. For
-other information, such as how to install pymongo-spark, please consult the
-[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
-for the package.
-
-```python
-from pyspark import SparkContext, SparkConf
-
-import pymongo_spark
-# Important: activate pymongo_spark.
-pymongo_spark.activate()
-
-
-def main():
-    conf = SparkConf().setAppName("pyspark test")
-    sc = SparkContext(conf=conf)
-
-    # Create an RDD backed by the MongoDB collection.
-    # This RDD *does not* contain key/value pairs, just documents.
-    # If you want key/value pairs, use the mongoPairRDD method instead.
-    rdd = sc.mongoRDD('mongodb://localhost:27017/db.collection')
-
-    # Save this RDD back to MongoDB as a different collection.
-    rdd.saveToMongoDB('mongodb://localhost:27017/db.other.collection')
-
-    # You can also read and write BSON:
-    bson_rdd = sc.BSONFileRDD('/path/to/file.bson')
-    bson_rdd.saveToBSON('/path/to/bson/output')
-
-if __name__ == '__main__':
-    main()
-```
-
-Please find complete documentation in the
-[README](https://github.com/mongodb/mongo-hadoop/blob/master/spark/src/main/python/README.rst)
-for pymongo-spark. Please not that this feature is currently only available in
-the "master" branch, and that this code is not released on the Central
-Repository or for direct download from the Github page.
