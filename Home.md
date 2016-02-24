@@ -1,4 +1,4 @@
-Welcome to the Mongo Hadoop Connector wiki! This page provides an organized table of contents into various topics on the connector. You may also be interested in checking out the [FAQ](wiki/FAQ).
+Welcome to the Mongo Hadoop Connector wiki! This page provides an organized table of contents into various topics on the connector. You may also be interested in checking out the [FAQ](wiki/FAQ). For instructions on installing the Hadoop connector, please visit the page appropriate for your use case.
 
 ### Using the Connector
 
@@ -6,12 +6,12 @@ Installation instructions and configuration options for specific parts of the Ha
 
 - [General Configuration](wiki/Configuration-Reference)
 - [Connecting Over SSL](https://github.com/mongodb/mongo-hadoop/wiki/Connecting-Over-SSL)
-- [Pig](wiki/Pig-Usage)
-- [Hive](wiki/Hive-Usage)
-- [Flume](wiki/Flume-Usage)
+- [Pig](wiki/Pig-Usage) + installation instructions for Pig
+- [Hive](wiki/Hive-Usage) + installation instructions for Hive
+- [Flume](wiki/Flume-Usage) + installation instructions for Flume
 - [Hadoop Streaming](wiki/Streaming-Usage)
-- [MapReduce](wiki/MapReduce-Usage)
-- [Spark](wiki/Spark-Usage)
+- [MapReduce](wiki/MapReduce-Usage) + installation instructions for MapReduce
+- [Spark](wiki/Spark-Usage) + installation instructions for Spark
 - [Using BSON Files for Input/Output](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
