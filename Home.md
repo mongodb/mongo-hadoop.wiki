@@ -8,10 +8,10 @@ Installation instructions and configuration options for specific parts of the Ha
 - [Connecting Over SSL](https://github.com/mongodb/mongo-hadoop/wiki/Connecting-Over-SSL)
 - [Pig](wiki/Pig-Usage) + installation instructions for Pig
 - [Hive](wiki/Hive-Usage) + installation instructions for Hive
-- [Flume](wiki/Flume-Usage) + installation instructions for Flume
 - [MapReduce](wiki/MapReduce-Usage) + installation instructions for MapReduce
 - [Spark](wiki/Spark-Usage) + installation instructions for Spark
 - [Hadoop Streaming](wiki/Streaming-Usage)
+- [Flume](wiki/Flume-Usage)
 - [Using BSON Files for Input/Output](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
