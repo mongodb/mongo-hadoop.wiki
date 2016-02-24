@@ -9,9 +9,9 @@ Installation instructions and configuration options for specific parts of the Ha
 - [Pig](wiki/Pig-Usage) + installation instructions for Pig
 - [Hive](wiki/Hive-Usage) + installation instructions for Hive
 - [Flume](wiki/Flume-Usage) + installation instructions for Flume
-- [Hadoop Streaming](wiki/Streaming-Usage)
 - [MapReduce](wiki/MapReduce-Usage) + installation instructions for MapReduce
 - [Spark](wiki/Spark-Usage) + installation instructions for Spark
+- [Hadoop Streaming](wiki/Streaming-Usage)
 - [Using BSON Files for Input/Output](wiki/Using-BSON-with-MapReduce)
 
 ### Examples
