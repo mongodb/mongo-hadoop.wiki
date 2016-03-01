@@ -12,7 +12,7 @@ Installation instructions and configuration options for specific parts of the Ha
 - [Spark](wiki/Spark-Usage) + installation instructions for Spark
 - [Hadoop Streaming](wiki/Streaming-Usage)
 - [Flume](wiki/Flume-Usage)
-- [Using BSON Files for Input/Output](wiki/Using-BSON-with-MapReduce)
+- [Using BSON Files for Input/Output](wiki/Using-.bson-Files)
 
 ### Examples
 
