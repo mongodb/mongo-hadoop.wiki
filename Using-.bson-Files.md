@@ -1,4 +1,4 @@
-This page gives an overview of how to use BSON files from MongoDB with the connector.
+This page gives an overview of how to use [BSON](http://bsonspec.org/) files with the connector.
 
 ## Using BSON Files
 
