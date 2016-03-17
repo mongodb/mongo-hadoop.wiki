@@ -120,9 +120,24 @@ Configure how the connector creates splits.
 #####`mongo.splitter.class`
 The name of the Splitter class to use. If left unset, the MongoDB Hadoop Connector will attempt to make a best guess as to what Splitter to use. The Hadoop connector provides the following Splitters:
 - `com.mongodb.hadoop.splitter.StandaloneMongoSplitter`
+
+    This is the default Splitter implemenatation for standalone and replica set configurations. It runs `splitVector` on the input collection to create ranges to use for InputSplits.
+
 - `com.mongodb.hadoop.splitter.ShardMongoSplitter`
+
+    This is the default Splitter implementation for sharded clusters when [mongo.input.split.read_from_shards](#mongoinputsplitread_from_shards) is set to `true` (it's `false` by default). This Splitter creates one InputSplit per shard.
+
 - `com.mongodb.hadoop.splitter.ShardChunkMongoSplitter`
+
+    This is the default Splitter implementation for sharded clusters with all the default settings. This Splitter creates one InputSplit per shard chunk.
+
 - `com.mongodb.hadoop.splitter.MultiMongoCollectionSplitter`
+
+    This Splitter is capable of reading from multiple MongoDB collections simultaneously. It delegates the task of creating InputSplits to child Splitters for each collection.
+
+- `com.mongodb.hadoop.splitter.MongoPaginatingSplitter`
+
+    This Splitter builds incremental range queries to cover a query. This Splitter requires a bit more work to calculate split boundaries, but it performs better than the other splitters when a [mongo.input.query](#mongoinputquery) is given.
 
 #####`mongo.input.split.use_range_queries`
 
