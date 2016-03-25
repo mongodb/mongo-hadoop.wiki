@@ -80,6 +80,33 @@ documents.saveAsNewAPIHadoopFile(
     BSONFileOutputFormat.class,
     new Configuration()
 );
+
+// We can choose to update documents in an existing collection by using the
+// MongoUpdateWritable class instead of BSONObject. First, we have to create
+// the update operations we want to perform by mapping them across our current
+// RDD.
+JavaPairRDD<Object, MongoUpdateWritable> updates = documents.mapValues(
+    new Function<BSONObject, MongoUpdateWritable>() {
+        public MongoUpdateWritable call(BSONObject value) {
+            return new MongoUpdateWritable(
+                new BasicDBObject("_id", value.get("_id")),  // Query
+                new BasicDBObject("$set", new BasicDBObject("foo", "bar")),  // Update operation
+                false,  // Upsert
+                false   // Update multiple documents
+            );
+        }
+    }
+);
+
+// Now we call saveAsNewAPIHadoopFile, using MongoUpdateWritable as the value
+// class.
+updates.saveAsNewAPIHadoopFile(
+    "file://this-is-completely-unused",
+    Object.class,
+    MongoUpdateWritable.class,
+    MongoOutputFormat.class,
+    outputConfig
+);
 ```
 
 ##### Scala Example
@@ -93,6 +120,7 @@ import org.bson.BSONObject
 import com.mongodb.hadoop.{
   MongoInputFormat, MongoOutputFormat,
   BSONFileInputFormat, BSONFileOutputFormat}
+import com.mongodb.hadoop.io.MongoUpdateWritable
 
 object SparkExample extends App {
   // Set up the configuration for reading from MongoDB.
@@ -136,6 +164,28 @@ object SparkExample extends App {
     classOf[Object],
     classOf[BSONObject],
     classOf[BSONFileOutputFormat[Object, BSONObject]])
+
+  // We can choose to update documents in an existing collection by using the
+  // MongoUpdateWritable class instead of BSONObject. First, we have to create
+  // the update operations we want to perform by mapping them across our current
+  // RDD.
+  updates = documents.mapValues(
+    value => new MongoUpdateWritable(
+      new BasicDBObject("_id", value.get("_id")),  // Query
+      new BasicDBObject("$set", new BasicDBObject("foo", "bar")),  // Update operation
+      false,  // Upsert
+      false   // Update multiple documents
+    )
+  )
+
+  // Now we call saveAsNewAPIHadoopFile, using MongoUpdateWritable as the
+  // value class.
+  updates.saveAsNewAPIHadoopFile(
+    "file:///this-is-completely-unused",
+    classOf[Object],
+    classOf[MongoUpdateWritable],
+    classOf[MongoOutputFormat[Object, MongoUpdateWritable]],
+    outputConfig)
 }
 ```
 
