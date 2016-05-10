@@ -113,6 +113,9 @@ a key that names a field in each MongoDB document that should be used as the val
       }
     }
 
+#####`mongo.output.batch.size`
+The number of documents to write in a single batch from the connector. This is 1000 by default.
+
 ### Split Options
 
 Configure how the connector creates splits.
