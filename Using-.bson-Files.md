@@ -139,7 +139,7 @@ to `false`, will create just *one* split for each input file, consisting of the 
 * `mapreduce.input.fileinputformat.split.maxsize` - Set an upper bound on acceptable size for file splits (in bytes). Defaults to 
 LONG_MAX_VALUE.
 * `bson.split.write_splits` - Automatically save any split information calculated for input files, 
-by writing to corresponding `.splits` files. Defaults to `true`.
+by writing to corresponding `.splits` files. Defaults to `false`.
 * `bson.output.build_splits` - Build a `.splits` file on the fly when constructing an output .BSON file. Defaults to `false`.
 * `bson.pathfilter.class` - Set the class name for a `[PathFilter](http://hadoop.apache
 .org/docs/current/api/org/apache/hadoop/fs/PathFilter.html)` to filter which files to process when scanning directories for bson input 
