@@ -106,8 +106,8 @@ generated for the value of the `_id` field in each output document.
 
 ### Updating a MongoDB collection
 
-Just like in the MongoDB javascript shell, you can now update documents in a MongoDB collection within a Pig script via 
-`com.mongodb.hadoop.pig.MongoUpdateStorage`. Use:
+If instead of inserting documents you need to update, upsert, or replace
+documents, you can use `com.mongodb.hadoop.pig.MongoUpdateStorage`. Here's an overview:
 
 ```
 STORE <aliasname> INTO 'mongodb://localhost:27017/<db>.<collection>'
@@ -127,7 +127,13 @@ where
 * Optional: `<fieldtoignore>` is the fieldname to ignore in `schema` during construction of BSON objects.
             Particularly useful for updating/writing an array to a document
 * Optional: you can use `<updateOptions>` to provide other update options, just as in the MongoDB JS shell.
-            For example, `{upsert : true, multi : true}`. Only upsert and multi are supported for now.
+  For example, `{upsert : true, multi : true, replace : false}`. The supported options are:
+
+    - `upsert`: If the query doesn't match a document, create it after applying the update to it.
+    - `multi`: Allow the update operation to affect multiple documents.
+    - `replace`: Instead of using update operators in the `update` option of MongoUpdateStorage, you can
+      instead specify a replacement document. A document that matches the `query` will be replaced with
+      the one in the `update`.
 
 Consider the following examples:
 
