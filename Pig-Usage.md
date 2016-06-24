@@ -79,10 +79,6 @@ have names assigned to them or try using a newer version of Pig.
 
 ### Writing output from Pig
 
-If writing to a MongoDB instance, it's recommended to set `mapreduce.map.speculative=false` 
-and `mapreduce.reduce.speculative=false` to prevent the possibility of duplicate records being written. You can do this on 
-the command line with `-D` switches or directly in the Pig script using the `SET` command.
-
 ##### Static BSON file output
   
 To store output from Pig in a .BSON file (which can then be imported into a MongoDB instance using `mongorestore`) use the BSONStorage 
