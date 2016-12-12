@@ -42,7 +42,7 @@ somewhere like `$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming*.jar`
  command line using `-libjars <jar file>`. You will need to do this for the Java MongoDB driver as well as the Mongo-Hadoop core library.
 * When using a mongoDB collection as input, add the arguments `-jobconf mongo.input.uri=<input mongo URI>` 
 and `-inputformat com.mongodb.hadoop.mapred.MongoInputFormat`
-* When using a mongoDB collection as output, add the arguments `-jobconf mongo.output.uri=<input mongo URI>` 
+* When using a mongoDB collection as output, add the arguments `-jobconf mongo.output.uri=<output mongo URI>` 
 and `-outputformat com.mongodb.hadoop.mapred.MongoOutputFormat`
 * When using BSON as input, use `-inputformat com.mongodb.hadoop.mapred.BSONFileInputFormat`.
 * Specify locations for the `-input` and `-output` arguments. Even when using mongoDB for input or output, these are required; you can 
