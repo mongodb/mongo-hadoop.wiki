@@ -102,7 +102,7 @@ Compute your reduce output and pass it back to Hadoop with `return`. Then call `
 
     def reducer(key, values):
         _count = _sum = 0
-        for v in values:8
+        for v in values:
             _count += 1
             _sum += v['bc10Year']
         return {'_id': key, 'avg': _sum / _count,
