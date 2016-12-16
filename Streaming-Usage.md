@@ -68,7 +68,7 @@ Here is a full example of a streaming command broken into separate lines for rea
          -jobconf stream.io.identifier.resolver.class=com.mongodb.hadoop.streaming.io.MongoIdentifierResolver 
          -mapper /Users/mike/projects/mongo-hadoop/streaming/examples/treasury/mapper.py 
          -reducer /Users/mike/projects/mongo-hadoop/streaming/examples/treasury/reducer.py 
-         -jobconf mongo.input.query={_id:{\\$gt:{\\$date:883440000000}}}
+         -jobconf mongo.input.query={_id:{\$gt:{\$date:883440000000}}}
 
 Also, refer to the `TestStreaming` class in the test suite for more concrete examples.
 
