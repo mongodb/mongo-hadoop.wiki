@@ -1,3 +1,4 @@
+<!-- -*- mode: markdown -*- -->
 ## Configuration
 
 This page describes options that can be set on the JVM with `-D` to configure the MongoDB Hadoop Connector. For example:
@@ -51,10 +52,24 @@ the InputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoI
 #####`mongo.job.output.format`
 the OutputFormat class to use. The MongoDB Hadoop Connector provides two: `MongoOutputFormat` and `BSONFileOutputFormat` for writing to live MongoDB clusters and BSON files, respectively.
 
-#####`mongo.auth.uri`
- specify an auxiliary [MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/) to authenticate against when constructing splits. If you are using a sharded cluster and your `config` database requires authentication, and its username/password differs from the collection that you are running Map/Reduce on, then you may need to use this option so that Hadoop can access collection metadata in order to compute splits. An example URI: `mongodb://username:password@cyberdyne:27017/config`
+#####`mongo.auth.uri` specify an auxiliary
+[MongoDB connection string](http://docs.mongodb.org/manual/reference/connection-string/)
+to authenticate against *when constructing splits*. If you are using a sharded
+cluster and your `config` database requires authentication, and its
+username/password differs from the collection that you are running Map/Reduce
+on, then you may need to use this option so that Hadoop can access collection
+metadata in order to compute splits. An example URI:
+`mongodb://username:password@cyberdyne:27017/config`.
 
 This URI is also used by `com.mongodb.hadoop.splitter.MongoSplitterFactory` to determine what Splitter implementation to use, if one was not specified in [`mongo.splitter.class`](#mongosplitterclass). If using MongoSplitterFactory, the user specified in this URI must also have read access to the input collection.
+
+**Note**: this option
+*cannot* be used to provide credentials for reading from or writing to
+MongoDB. Please see
+[authentication options](http://docs.mongodb.org/manual/reference/connection-string/#authentication-options)
+in the MongoDB connection string documentation for guidance on providing correct
+options to [`mongo.input.uri`](#mongoinputuri) and
+[`mongo.output.uri`](#mongooutputuri) instead.
 
 #####`mongo.input.uri`
 specify one or more input collections (including auth and readPreference options) to use as the input data source for the Map/Reduce job. This takes the form of a
