@@ -96,7 +96,7 @@ After phase one, the output collection documents each look like this:
 }
 ```
  
-####Phase Two
+#### Phase Two
 
 In phase two, we map over the large collection `logs` and compute the totals for each device owner/type. The mapper emits the device id 
 from each log item along, and the reducer uses `MongoUpdateWritable` to increment counts of these into the output collection by querying 
